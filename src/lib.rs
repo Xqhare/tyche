@@ -435,9 +435,9 @@ pub mod prelude {
         // The old implementation was inclusive on both ends
         let mut t = Tyche::new()?;
         if start < end {
-            let range_size = (end as i64 - start as i64 + 1) as u64;
-            let rnd = t.random_u32()? as u64;
-            Ok((start as i64 + (rnd % range_size) as i64) as i32)
+            let range_size = (i64::from(end) - i64::from(start) + 1) as u64;
+            let rnd = u64::from(t.random_u32()?);
+            Ok((i64::from(start) + (rnd % range_size) as i64) as i32)
         } else if start == end {
             Ok(start)
         } else {
